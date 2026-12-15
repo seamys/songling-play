@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="zh-Hans"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>松岭山居 · 山谷飞行</title><link rel="icon" href="data:,">
-<style>:root{--house-image:url("./assets/title/house.webp?v=3dff45e55a22d3f8")}* {
+<style>:root{--house-image:url("./assets/title/house.webp?v=d13fa1054ec53542")}* {
   box-sizing: border-box;
 }
 body {
@@ -917,9 +917,6 @@ body.airborne.pal #view {
 }
 #flight[data-phase='finished'] #f-phase {
   color: #acf2c6;
-}
-#flight[data-phase='crashed'] #f-phase {
-  color: #ffaf98;
 }
 #flight #f-title {
   font-family: var(--serif, serif);
@@ -3434,6 +3431,84 @@ body.airborne:has(#journey-flash:not([hidden])) #f-coach {
   border-radius: 4px;
 }
 
+#basecamp [data-screen] {
+  position: absolute;
+  top: max(4%, env(safe-area-inset-top));
+  right: max(5%, env(safe-area-inset-right));
+  display: flex;
+  gap: 9px;
+  align-items: center;
+  background: #081c19b8;
+  border: 1px solid #f7dcaa42;
+  padding: 10px 14px;
+  border-radius: 6px;
+  font-size: 13px;
+}
+#basecamp [data-screen]:hover {
+  background: #142d27;
+  color: var(--gold);
+}
+[data-screen] svg {
+  width: 17px;
+  height: 17px;
+}
+[data-screen][aria-pressed='false'] path:last-child,
+[data-screen][aria-pressed='true'] path:first-child {
+  display: none;
+}
+[data-screen] kbd {
+  color: var(--muted);
+  font-size: 11px;
+}
+.screen-notice {
+  position: fixed;
+  z-index: 90;
+  left: 50%;
+  top: 12%;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: 90%;
+  background: #142d27;
+  color: var(--ivory);
+  font-size: 14px;
+  padding: 10px 15px;
+  border-radius: 6px;
+  pointer-events: none;
+}
+#flight #f-options {
+  max-height: calc(100dvh - 85px);
+  overflow-y: auto;
+}
+@media (pointer: coarse), (max-width: 760px) {
+  [data-screen] kbd {
+    display: none;
+  }
+}
+@media (max-width: 760px) {
+  #basecamp [data-screen] {
+    padding: 11px;
+    top: max(16px, env(safe-area-inset-top));
+    right: 6%;
+  }
+  #basecamp [data-screen] span {
+    display: none;
+  }
+}
+@media (max-height: 480px) {
+  .bc-caption {
+    display: none;
+  }
+  #basecamp [data-screen] {
+    top: auto;
+    bottom: 4%;
+    padding: 10px;
+  }
+  #basecamp [data-screen] span,
+  #basecamp [data-screen] kbd {
+    display: none;
+  }
+}
+
 /* All styles are scoped to the floor plan overlay. */
 body.play #plan:not([hidden]) {
   --pl-ink: #f6f1e1;
@@ -4183,7 +4258,7 @@ body.quiet #ui * {
     top: calc(3% + 86px);
   }
 }
-</style><meta name="songling-revision" content="02e307895ab67a0f49e18021b7543010708b9cca"></head><body class="loading">
+</style><meta name="songling-revision" content="7f7cc217e5a206a67cbc8abefaa7ae793ca90ea2"></head><body class="loading">
 <svg aria-hidden="true" style="position:absolute;width:0;height:0">
 <defs>
 <symbol viewBox="0 0 58 40" id="peak-icon"><path d="M2 32 18 6l8 13L37 3l19 29M6 32 18 15l5 8L37 9l16 23M14 32 29 20l15 12M21 29v7h16v-7m-11 7v-6h6v6M2 36h14m26 0h14"/></symbol>
@@ -4222,8 +4297,8 @@ body.quiet #ui * {
  <div id="stick"><div id="nub"></div></div><button id="brake" hidden>刹车</button>
 </div><div id="plan" hidden></div>
 <div id="journey-flash" role="status" hidden></div><div id="state" role="status">正在构建山谷与松林…</div>
-<script type="application/json" id="assets">{"player/brows.webp":"./assets/player/brows.webp?v=4bffd591e43fce33","player/eyes.webp":"./assets/player/eyes.webp?v=cccdbe5a3a3a792f","player/hair.webp":"./assets/player/hair.webp?v=582f15a03b5a5a0c","player/outfit.webp":"./assets/player/outfit.webp?v=c83a156f35950662","player/pockets.webp":"./assets/player/pockets.webp?v=caf4246aa26c4baa","player/shoes.webp":"./assets/player/shoes.webp?v=932d9f8af36919bf","player/skin.webp":"./assets/player/skin.webp?v=3f8275e9ef0e8857","player/weave.webp":"./assets/player/weave.webp?v=ef015cb70f6ef252","reflections/view-0.webp":"./assets/reflections/view-0.webp?v=899786a0e9001a84","reflections/view-1.webp":"./assets/reflections/view-1.webp?v=9cef80138999acf7","reflections/view-2.webp":"./assets/reflections/view-2.webp?v=28e191baac890a14","reflections/view-3.webp":"./assets/reflections/view-3.webp?v=efc9c78651744614","reflections/view-4.webp":"./assets/reflections/view-4.webp?v=f1fcad3a07e553ec","reflections/view-5.webp":"./assets/reflections/view-5.webp?v=59537a77df5517dc","study/room-0.bin":"./assets/study/room-0.bin?v=e1b9ab4e37d6198a","study/room-1.bin":"./assets/study/room-1.bin?v=26ca83f5f629c762","study/room-2.bin":"./assets/study/room-2.bin?v=39f6c8da00c628a4","study/room-3.bin":"./assets/study/room-3.bin?v=baea93ea658a4a4f","title/harbor.webp":"./assets/title/harbor.webp?v=6590d7728321b77d","title/house.webp":"./assets/title/house.webp?v=3dff45e55a22d3f8","title/lounge.webp":"./assets/title/lounge.webp?v=d3742196c22c0b3f","title/peak.webp":"./assets/title/peak.webp?v=a95a87fe0c56e324","title/road.webp":"./assets/title/road.webp?v=e068623473294bd7","world/bough.webp":"./assets/world/bough.webp?v=84c24d0fa814387f","world/conifers.webp":"./assets/world/conifers.webp?v=5c01b5bc147411df","world/granite-sierra.webp":"./assets/world/granite-sierra.webp?v=c66977e1d20c22d4","world/granite.webp":"./assets/world/granite.webp?v=af220a3484e6595a","world/juniper.webp":"./assets/world/juniper.webp?v=de839c742800eda5","world/walnut.webp":"./assets/world/walnut.webp?v=88bd6fb203da8584"}</script>
-<script defer src="./game.js?v=fe90b74c59d51ebc"></script></body></html>
+<script type="application/json" id="assets">{"player/brows.webp":"./assets/player/brows.webp?v=4bffd591e43fce33","player/eyes.webp":"./assets/player/eyes.webp?v=cccdbe5a3a3a792f","player/hair.webp":"./assets/player/hair.webp?v=582f15a03b5a5a0c","player/outfit.webp":"./assets/player/outfit.webp?v=c83a156f35950662","player/pockets.webp":"./assets/player/pockets.webp?v=caf4246aa26c4baa","player/shoes.webp":"./assets/player/shoes.webp?v=932d9f8af36919bf","player/skin.webp":"./assets/player/skin.webp?v=3f8275e9ef0e8857","player/weave.webp":"./assets/player/weave.webp?v=ef015cb70f6ef252","reflections/view-0.webp":"./assets/reflections/view-0.webp?v=faf6a1785f3e070a","reflections/view-1.webp":"./assets/reflections/view-1.webp?v=78399c9fb31f6eb0","reflections/view-2.webp":"./assets/reflections/view-2.webp?v=51636703a2567eae","reflections/view-3.webp":"./assets/reflections/view-3.webp?v=0ea537cababd5b2b","reflections/view-4.webp":"./assets/reflections/view-4.webp?v=d7cd185d822ee134","reflections/view-5.webp":"./assets/reflections/view-5.webp?v=647d549e23076286","study/room-0.bin":"./assets/study/room-0.bin?v=e1b9ab4e37d6198a","study/room-1.bin":"./assets/study/room-1.bin?v=26ca83f5f629c762","study/room-2.bin":"./assets/study/room-2.bin?v=39f6c8da00c628a4","study/room-3.bin":"./assets/study/room-3.bin?v=baea93ea658a4a4f","title/harbor.webp":"./assets/title/harbor.webp?v=b9b8e1f2be149ea0","title/house.webp":"./assets/title/house.webp?v=d13fa1054ec53542","title/lounge.webp":"./assets/title/lounge.webp?v=8422e7d3c55396bc","title/peak.webp":"./assets/title/peak.webp?v=1343e63264f6509f","title/road.webp":"./assets/title/road.webp?v=233372afb3a530af","world/bough.webp":"./assets/world/bough.webp?v=84c24d0fa814387f","world/conifers.webp":"./assets/world/conifers.webp?v=5c01b5bc147411df","world/granite-sierra.webp":"./assets/world/granite-sierra.webp?v=c66977e1d20c22d4","world/granite.webp":"./assets/world/granite.webp?v=af220a3484e6595a","world/juniper.webp":"./assets/world/juniper.webp?v=de839c742800eda5","world/walnut.webp":"./assets/world/walnut.webp?v=88bd6fb203da8584"}</script>
+<script defer src="./game.js?v=4bb5f15731f5d79d"></script></body></html>
 <!--
 Three.js
 The MIT License
